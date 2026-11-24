@@ -2,6 +2,9 @@ const { getImageRemotePatterns } = require('./config/image-remote-patterns');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    agentUpgrade: 'security',
+  },
   reactStrictMode: true,
   compiler: {
     styledComponents: true,
