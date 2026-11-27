@@ -56,14 +56,15 @@ describe('Services', () => {
   });
   it('hits the auth and project endpoints', () => {
     Services.login({ email: 'a@b.c', password: 'x' } as never);
-    Services.resetPassword(7, { password: 'p', repeatPassword: 'p' });
+    Services.resetPassword({ token: 't', password: 'p', repeatPassword: 'p' });
     Services.deleteProject(3);
     Services.getDetailProject(5);
     expect(mockPost).toHaveBeenCalledWith('/auth/login', {
       email: 'a@b.c',
       password: 'x',
     });
-    expect(mockPatch).toHaveBeenCalledWith('/user/password/7', {
+    expect(mockPatch).toHaveBeenCalledWith('/user/password', {
+      token: 't',
       password: 'p',
       repeatPassword: 'p',
     });

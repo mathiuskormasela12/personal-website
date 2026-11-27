@@ -12,7 +12,6 @@ import {
   IResetPasswordBody,
 } from '../interfaces';
 import Services from '../services';
-import { getUserIdFromResetToken } from '../helpers/getUserIdFromResetToken';
 import * as Styled from '../styles';
 
 // import all components
@@ -160,19 +159,19 @@ const Forgot: NextPage = () => {
   };
 
   const handleResetPassword = async () => {
-    const body: IResetPasswordBody = {
-      password: state.password,
-      repeatPassword: state.repeatPassword,
-    };
-
     if (query.token) {
+      const body: IResetPasswordBody = {
+        token: String(query.token),
+        password: state.password,
+        repeatPassword: state.repeatPassword,
+      };
+
       setState((current) => ({
         ...current,
         loading: true,
       }));
       try {
-        const userId = getUserIdFromResetToken(String(query.token));
-        const { data } = await Services.resetPassword(userId, body);
+        const { data } = await Services.resetPassword(body);
 
         Swal.fire({
           title: 'Success',

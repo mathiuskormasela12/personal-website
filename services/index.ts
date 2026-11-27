@@ -43,8 +43,8 @@ class Services {
     return http().post('/user/password', data);
   }
 
-  public static resetPassword(id: number, data: IResetPasswordBody) {
-    return http().patch(`/user/password/${id}`, data);
+  public static resetPassword(data: IResetPasswordBody) {
+    return http().patch('/user/password', data);
   }
 
   public static getAllProjects(data: IGetProjectsQueries) {

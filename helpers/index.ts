@@ -2,7 +2,6 @@
 // import all helpers
 
 export * from './generateFormData';
-export * from './getUserIdFromResetToken';
 export * from './getCurrentYear';
 export * from './createCachedLoader';
 export * from './validateHero';
